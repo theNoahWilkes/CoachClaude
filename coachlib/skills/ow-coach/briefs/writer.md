@@ -30,7 +30,10 @@ limited the coaching, say so at the end. Use the facts for:
   Which slot is "the escape" is your call from the kit, made once per hero and recorded in
   the lessons file under "Grading decisions" (e.g. "Moira: Fade; Lifeweaver: Petal, Dash is
   5 s mobility"); if a hero already has an entry there, use it, so every run grades the same way; for a hero with no clean escape, grade the cover half only. The cover
-  half comes from the readers' notes;
+  half comes from the readers' notes. Each test counts held or broke by the rule under its
+  focus in the lessons file (the "Would test it next" line, which the readers were given as
+  "Graded:"): when that rule makes broke mean a death, a test the player survived is held,
+  whatever the reader wrote about the route;
 - "fought without <ability>": a fight or death that started with a slot cooling from a
   travel press is a finding in its own right; say when it was pressed and at what HP;
 - the deaths you nominate as moments: the readers' calls on whether a ready ability could

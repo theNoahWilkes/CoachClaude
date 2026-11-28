@@ -103,9 +103,35 @@ def focus_bullets(lessons: Path) -> list[str]:
     return [first] if first else []
 
 
+def focus_entries(lessons: Path) -> list[dict]:
+    """The current focus, one entry per item: its bold wording(s) and its test rule (the
+    'Would test it next:' line under it, written with the proposal), which says how a test is
+    counted held or broke. An item with more than one such line (a second habit added to it
+    later) keeps them all, in order."""
+    if not lessons.exists():
+        return []
+    section = re.sub(r"<!--.*?-->", "", current_focus(lessons.read_text(encoding="utf-8")), flags=re.S)
+    out = []
+    for chunk in re.split(r"(?m)^- (?=\*\*)", section)[1:]:
+        bold = [" ".join(b.split()) for b in re.findall(r"\*\*(.+?)\*\*", chunk, re.S)]
+        rules = [" ".join(r.split()) for r in re.findall(r"Would test it next:\s*(.+)", chunk)]
+        out.append({"wording": " ".join(bold), "rule": " ".join(rules)})
+    return out
+
+
 def focus_wording(lessons: Path) -> str:
-    """The current focus as the readers see it, all bullets in one line."""
-    return " ".join(focus_bullets(lessons)) or "none set"
+    """The current focus as the readers see it, all items in one line, each with how it is
+    graded (its test rule) when the lessons file has one."""
+    entries = focus_entries(lessons)
+    if not entries:
+        return " ".join(focus_bullets(lessons)) or "none set"
+    parts = []
+    for i, e in enumerate(entries, 1):
+        s = f"({i}) {e['wording']}"
+        if e["rule"]:
+            s += f" Graded: {e['rule']}"
+        parts.append(s)
+    return " ".join(parts)
 
 
 def _secs(clock: str) -> float:

@@ -94,7 +94,11 @@ from the list of situations that tested it, not from an overall feel.
 Two runs on the same game gave different grades (Havana, 2026-10-15), so use this test:
 
 1. List every test. That's each situation where the focus's trigger happened, in the deaths and in
-   the overview. Mark each one **held** or **broke**, with its clock or death id. For a focus about
+   the overview. Mark each one **held** or **broke**, with its clock or death id, by the focus's
+   own test rule: the "Would test it next" line under it in the lessons file, which the readers
+   get as "Graded:". When that rule makes broke mean a death, a test the player survived, ending
+   behind cover or with the team regrouped, is held: the rule grades the outcome it names, not
+   the route (Rialto 7:05, 2026-10-30, was a retreat counted as a break). For a focus about
    HP or an escape, the tests are `hud_game.low_episodes` in the packet (every stretch under half
    HP, with the escape's state when it started, whether it was pressed, and the outcome), read
    locally; use them as the list, and the readers' notes for what the stills add (cover, who was
