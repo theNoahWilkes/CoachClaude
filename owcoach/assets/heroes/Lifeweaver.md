@@ -24,6 +24,7 @@ binds them to, then any other ability with a cooldown (Mizuki's Healing Kasa on 
 - **Rejuvenating Dash** (SPACE), ability: cooldown 5 seconds, range 6.15 meters (along ground); 6.9 meters (in air), duration 0.3 seconds
   Dash towards your traveling direction and lightly heal yourself.
   - Dash is horizontal only.
+  - Voice line on use: "Bounding forth". It names the ability, not the direction: the dash goes the way the player was already moving.
 - **Life Grip** (E), ability: cooldown 18 seconds, range 30 meters
   Pull an ally to your location, protecting them as they travel.
   - Only usable on heroes, including B.O.B..

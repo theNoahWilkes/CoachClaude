@@ -22,7 +22,9 @@ For each death:
    That's all you need from the file: HP, cooldowns, presses and the feed are in the facts
    block above. Spend every look on what the facts can't give: where the player stands and
    what cover is beside them, who is in view (blue = ally, red = enemy), the threats, the kill
-   cam, notices on screen, which way the player is facing and moving between stills.
+   cam, notices on screen, which way the player is facing and moving between stills. Ability
+   names and voice lines on screen ("Bounding forth", "Setting charge!") say what was pressed,
+   never which way the player moved; direction comes from landmarks compared between stills.
 2. First pass: the stills in the frames list that are NOT marked "extra": true (about 13).
    Read ALL of them in ONE message: one Read call per still, all sent together, not one still
    per message. A turn per image is what made this slow (2026-10-15: 0.6 images per turn).
